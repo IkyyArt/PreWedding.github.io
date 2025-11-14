@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guest & Guest - Wedding Celebration</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #f8e9e9;
+        --secondary: #d4a5a5;
+        --accent: #b76e79;
+        --dark: #5d4037;
+        --light: #fff9f9;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--light);
+        color: #555;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Playfair Display", serif;
+        color: var(--dark);
+      }
+
+      .cursive {
+        font-family: "Dancing Script", cursive;
+      }
+
+      .hero-section {
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+          url("https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80");
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+      }
+
+      .hero-content h1 {
+        font-size: 4.5rem;
+        margin-bottom: 1rem;
+        color: white;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-content p {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin: 2rem 0;
+      }
+
+      .countdown-item {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        padding: 1rem;
+        min-width: 100px;
+        backdrop-filter: blur(5px);
+      }
+
+      .countdown-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        display: block;
+      }
+
+      .countdown-label {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+      }
+
+      .section-padding {
+        padding: 5rem 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+      }
+
+      .section-title:after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 3px;
+        background: var(--accent);
+        margin: 15px auto;
+      }
+
+      .couple-section {
+        background-color: var(--primary);
+      }
+
+      .couple-img {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 8px solid white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .story-section {
+        background-color: white;
+      }
+
+      .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .timeline:before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--secondary);
+        transform: translateX(-50%);
+      }
+
+      .timeline-item {
+        margin-bottom: 3rem;
+        position: relative;
+        width: 50%;
+        padding: 0 40px;
+      }
+
+      .timeline-item:nth-child(odd) {
+        left: 0;
+        text-align: right;
+      }
+
+      .timeline-item:nth-child(even) {
+        left: 50%;
+      }
+
+      .timeline-content {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content:after {
+        content: "";
+        position: absolute;
+        top: 20px;
+        right: -10px;
+        width: 0;
+        height: 0;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-left: 10px solid white;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content:after {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: -10px;
+        width: 0;
+        height: 0;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 10px solid white;
+      }
+
+      .event-section {
+        background-color: var(--primary);
+      }
+
+      .event-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+        height: 100%;
+      }
+
+      .event-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .event-img {
+        height: 200px;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .event-content {
+        padding: 1.5rem;
+      }
+
+      .gallery-section {
+        background-color: white;
+      }
+
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+        height: 250px;
+      }
+
+      .gallery-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .gallery-item:hover .gallery-img {
+        transform: scale(1.1);
+      }
+
+      .rsvp-section {
+        background: linear-gradient(
+          135deg,
+          var(--accent) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+      }
+
+      .rsvp-section h2 {
+        color: white;
+      }
+
+      .rsvp-form {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 2rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .form-control {
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+      }
+
+      .btn-primary {
+        background-color: var(--dark);
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 30px;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+
+      .btn-primary:hover {
+        background-color: #4e342e;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .gift-section {
+        background-color: var(--primary);
+      }
+
+      .gift-option {
+        text-align: center;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+        height: 100%;
+      }
+
+      .gift-option:hover {
+        transform: translateY(-5px);
+      }
+
+      .gift-icon {
+        font-size: 2.5rem;
+        color: var(--accent);
+        margin-bottom: 1rem;
+      }
+
+      footer {
+        background-color: var(--dark);
+        color: white;
+        padding: 2rem 0;
+        text-align: center;
+      }
+
+      .music-player {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+        background: white;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .music-player:hover {
+        transform: scale(1.1);
+      }
+
+      .music-icon {
+        font-size: 1.5rem;
+        color: var(--accent);
+      }
+
+      .floating-hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23b76e79"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+        background-size: contain;
+        opacity: 0;
+        animation: float 15s infinite linear;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background-color: var(--accent);
+        opacity: 0;
+        z-index: 1000;
+      }
+
+      @media (max-width: 768px) {
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+
+        .timeline:before {
+          left: 30px;
+        }
+
+        .timeline-item {
+          width: 100%;
+          padding-left: 70px;
+          padding-right: 0;
+          left: 0 !important;
+          text-align: left !important;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content:after {
+          left: -10px;
+          right: auto;
+          border-right: 10px solid white;
+          border-left: none;
+        }
+
+        .countdown {
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+
+        .countdown-item {
+          min-width: 70px;
+          padding: 0.5rem;
+        }
+
+        .countdown-number {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="cursive">Guest & Guest</h1>
+        <p>Kami Akan Menikah!</p>
+        <div class="countdown" id="countdown">
+          <div class="countdown-item">
+            <span class="countdown-number" id="days">00</span>
+            <span class="countdown-label">Hari</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" id="hours">00</span>
+            <span class="countdown-label">Jam</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" id="minutes">00</span>
+            <span class="countdown-label">Menit</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" id="seconds">00</span>
+            <span class="countdown-label">Detik</span>
+          </div>
+        </div>
+        <a href="#rsvp" class="btn btn-light btn-lg mt-3"
+          >Konfirmasi Kehadiran</a
+        >
+      </div>
+    </section>
+
+    <!-- Couple Section -->
+    <section class="couple-section section-padding">
+      <div class="container">
+        <h2 class="section-title cursive">Mempelai</h2>
+        <div class="row justify-content-center">
+          <div class="col-md-5 text-center mb-5">
+            <img
+              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+              alt="Guest"
+              class="couple-img mb-3"
+            />
+            <h3>Guest</h3>
+            <p>dari Bapak Budi & Ibu Sari</p>
+            <div class="social-links mt-3">
+              <a href="#" class="text-dark me-3"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="text-dark me-3"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" class="text-dark"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div
+            class="col-md-2 text-center d-flex align-items-center justify-content-center"
+          >
+            <div
+              class="heart-icon"
+              style="font-size: 3rem; color: var(--accent)"
+            >
+              <i class="fas fa-heart"></i>
+            </div>
+          </div>
+          <div class="col-md-5 text-center mb-5">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+              alt="Guest"
+              class="couple-img mb-3"
+            />
+            <h3>Guest</h3>
+            <p>Putra dari Bapak Joko & Ibu Rini</p>
+            <div class="social-links mt-3">
+              <a href="#" class="text-dark me-3"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="text-dark me-3"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" class="text-dark"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="story-section section-padding">
+      <div class="container">
+        <h2 class="section-title cursive">Cerita Kami</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h4>Pertemuan Pertama</h4>
+              <p class="text-muted">15 Maret 2018</p>
+              <p>
+                Kami pertama kali bertemu di acara ulang tahun teman bersama.
+                Guest sedang berdiri di dekat jendela ketika Guest mendekatinya
+                untuk meminta nomor telepon.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h4>Kencan Pertama</h4>
+              <p class="text-muted">20 April 2018</p>
+              <p>
+                Kencan pertama kami di kafe kecil di pusat kota. Kami berbicara
+                selama berjam-jam sampai pemilik kafe memberi tahu kami bahwa
+                mereka akan tutup.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h4>Jadian</h4>
+              <p class="text-muted">1 Juni 2018</p>
+              <p>
+                Guest secara resmi meminta Guest untuk menjadi pacarnya di taman
+                bunga dengan membawa buket mawar merah. Guest tentu saja
+                mengatakan ya!
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h4>Lamaran</h4>
+              <p class="text-muted">14 Februari 2023</p>
+              <p>
+                Di hari Valentine, Guest melamar Guest di pantai saat matahari
+                terbenam. Dia menyembunyikan cincin di dalam kotak cokelat yang
+                diberikan kepada Guest.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Details Section -->
+    <section class="event-section section-padding">
+      <div class="container">
+        <h2 class="section-title cursive">Acara Pernikahan</h2>
+        <div class="row">
+          <div class="col-md-6 mb-4">
+            <div class="event-card">
+              <div
+                class="event-img"
+                style="
+                  background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+                "
+              ></div>
+              <div class="event-content">
+                <h4>Akad Nikah</h4>
+                <p><i class="far fa-calendar me-2"></i>Sabtu, 15 Juni 2024</p>
+                <p><i class="far fa-clock me-2"></i>08:00 - 10:00 WIB</p>
+                <p>
+                  <i class="fas fa-map-marker-alt me-2"></i>Masjid Agung
+                  Al-Azhar, Jakarta Selatan
+                </p>
+                <p class="mt-3">
+                  Acara akad nikah akan dilaksanakan dengan khidmat di Masjid
+                  Agung Al-Azhar. Dress code: Pastel colors
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="event-card">
+              <div
+                class="event-img"
+                style="
+                  background-image: url('https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+                "
+              ></div>
+              <div class="event-content">
+                <h4>Resepsi</h4>
+                <p><i class="far fa-calendar me-2"></i>Sabtu, 15 Juni 2024</p>
+                <p><i class="far fa-clock me-2"></i>11:00 - 14:00 WIB</p>
+                <p>
+                  <i class="fas fa-map-marker-alt me-2"></i>Ballroom Hotel Grand
+                  Indonesia, Jakarta
+                </p>
+                <p class="mt-3">
+                  Resepsi pernikahan akan diadakan di Ballroom Hotel Grand
+                  Indonesia. Dress code: Formal
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section section-padding">
+      <div class="container">
+        <h2 class="section-title cursive">Galeri Kami</h2>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="gallery-item">
+              <img
+                src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                alt="Pre-wedding 1"
+                class="gallery-img"
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="gallery-item">
+              <img
+                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                alt="Pre-wedding 2"
+                class="gallery-img"
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="gallery-item">
+              <img
+                src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                alt="Pre-wedding 3"
+                class="gallery-img"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section class="rsvp-section section-padding" id="rsvp">
+      <div class="container">
+        <h2 class="section-title cursive">Konfirmasi Kehadiran</h2>
+        <div class="rsvp-form">
+          <form id="wedding-rsvp">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Nama Lengkap"
+                  required
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="Email"
+                  required
+                />
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <input
+                  type="tel"
+                  class="form-control"
+                  placeholder="Nomor Telepon"
+                  required
+                />
+              </div>
+              <div class="col-md-6 mb-3">
+                <select class="form-control" required>
+                  <option value="" disabled selected>Jumlah Tamu</option>
+                  <option value="1">1 Orang</option>
+                  <option value="2">2 Orang</option>
+                  <option value="3">3 Orang</option>
+                  <option value="4">4 Orang</option>
+                  <option value="5">5 Orang atau lebih</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <select class="form-control" required>
+                <option value="" disabled selected>Konfirmasi Kehadiran</option>
+                <option value="yes">Ya, saya akan hadir</option>
+                <option value="no">Maaf, tidak bisa hadir</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <textarea
+                class="form-control"
+                rows="4"
+                placeholder="Pesan untuk mempelai (opsional)"
+              ></textarea>
+            </div>
+            <div class="text-center">
+              <button type="submit" class="btn btn-primary">
+                Kirim Konfirmasi
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gift Section -->
+    <section class="gift-section section-padding">
+      <div class="container">
+        <h2 class="section-title cursive">Hadiah Pernikahan</h2>
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <div class="gift-option">
+              <div class="gift-icon">
+                <i class="fas fa-money-bill-wave"></i>
+              </div>
+              <h4>Transfer Bank</h4>
+              <p>BCA: -------</p>
+              <p>Mandiri: ------</p>
+            </div>
+          </div>
+          <div class="col-md-4 mb-4">
+            <div class="gift-option">
+              <div class="gift-icon">
+                <i class="fas fa-gift"></i>
+              </div>
+              <h4>Wedding Registry</h4>
+              <p>Kunjungi registry kami di:</p>
+              <a href="#" class="btn btn-sm btn-outline-dark mt-2"
+                >Guest & Guest Registry</a
+              >
+            </div>
+          </div>
+          <div class="col-md-4 mb-4">
+            <div class="gift-option">
+              <div class="gift-icon">
+                <i class="fas fa-hand-holding-heart"></i>
+              </div>
+              <h4>Amal</h4>
+              <p>
+                Sebagai alternatif, Anda dapat memberikan donasi kepada yayasan
+                pilihan kami:
+              </p>
+              <a href="#" class="btn btn-sm btn-outline-dark mt-2"
+                >Pilih Yayasan</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <h3 class="cursive mb-3">Guest & Guest</h3>
+        <p>Terima kasih telah menjadi bagian dari perjalanan cinta kami</p>
+        <p class="mt-4">
+          &copy; 2024 Wedding Guest & Guest. Made with
+          <i class="fas fa-heart text-danger"></i>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Music Player -->
+    <div class="music-player" id="musicToggle">
+      <i class="fas fa-music music-icon"></i>
+      <audio id="weddingMusic" loop>
+        <source
+          src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+          type="audio/mpeg"
+        />
+      </audio>
+    </div>
+
+    <!-- Floating Hearts -->
+    <div class="floating-hearts" id="heartsContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Countdown Timer
+      function updateCountdown() {
+        const weddingDate = new Date("June 15, 2024 08:00:00").getTime();
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = days
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("hours").textContent = hours
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("minutes").textContent = minutes
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("seconds").textContent = seconds
+          .toString()
+          .padStart(2, "0");
+      }
+
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+
+      // Music Player
+      const musicToggle = document.getElementById("musicToggle");
+      const weddingMusic = document.getElementById("weddingMusic");
+      let isPlaying = false;
+
+      musicToggle.addEventListener("click", function () {
+        if (isPlaying) {
+          weddingMusic.pause();
+          musicToggle.style.background = "white";
+        } else {
+          weddingMusic.play();
+          musicToggle.style.background = "var(--accent)";
+          musicToggle.querySelector(".music-icon").style.color = "white";
+        }
+        isPlaying = !isPlaying;
+      });
+
+      // Floating Hearts
+      function createHearts() {
+        const heartsContainer = document.getElementById("heartsContainer");
+        const heartCount = 15;
+
+        for (let i = 0; i < heartCount; i++) {
+          const heart = document.createElement("div");
+          heart.classList.add("heart");
+
+          // Random position and animation delay
+          const left = Math.random() * 100;
+          const delay = Math.random() * 15;
+          const size = Math.random() * 20 + 10;
+
+          heart.style.left = `${left}%`;
+          heart.style.animationDelay = `${delay}s`;
+          heart.style.width = `${size}px`;
+          heart.style.height = `${size}px`;
+
+          heartsContainer.appendChild(heart);
+        }
+      }
+
+      // Form Submission
+      document
+        .getElementById("wedding-rsvp")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert(
+            "Terima kasih! Konfirmasi kehadiran Anda telah berhasil dikirim."
+          );
+          this.reset();
+
+          // Create confetti effect
+          createConfetti();
+        });
+
+      // Confetti Effect
+      function createConfetti() {
+        const confettiCount = 100;
+        const colors = ["#f8e9e9", "#d4a5a5", "#b76e79", "#5d4037"];
+
+        for (let i = 0; i < confettiCount; i++) {
+          const confetti = document.createElement("div");
+          confetti.classList.add("confetti");
+
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          const left = Math.random() * 100;
+          const size = Math.random() * 10 + 5;
+          const animationDuration = Math.random() * 3 + 2;
+
+          confetti.style.backgroundColor = color;
+          confetti.style.left = `${left}%`;
+          confetti.style.width = `${size}px`;
+          confetti.style.height = `${size}px`;
+          confetti.style.opacity = "1";
+
+          document.body.appendChild(confetti);
+
+          // Animate confetti
+          const animation = confetti.animate(
+            [
+              { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+              {
+                transform: `translateY(${window.innerHeight}px) rotate(360deg)`,
+                opacity: 0,
+              },
+            ],
+            {
+              duration: animationDuration * 1000,
+              easing: "cubic-bezier(0.215, 0.61, 0.355, 1)",
+            }
+          );
+
+          // Remove confetti after animation
+          animation.onfinish = () => {
+            confetti.remove();
+          };
+        }
+      }
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        createHearts();
+      });
+    </script>
+  </body>
+</html>
